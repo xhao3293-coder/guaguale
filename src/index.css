@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-display: "Noto Serif SC", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0e2b23;
+    color: #f7f3ea;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #0e2b23;
+    background-image:
+      radial-gradient(ellipse 100% 70% at 50% 0%, rgba(30, 88, 70, 0.55) 0%, rgba(14, 43, 35, 0) 68%),
+      radial-gradient(circle at 15% 85%, rgba(229, 184, 92, 0.06) 0%, transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(184, 29, 36, 0.07) 0%, transparent 42%),
+      repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.012) 0px,
+        rgba(255, 255, 255, 0.012) 1px,
+        transparent 1px,
+        transparent 8px
+      );
+    overflow-x: hidden;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile printed paper texture overlay */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* Subtle lottery ticket side perforations */
+.ticket-perf-left {
+  background-image: radial-gradient(circle at 0 50%, #0e2b23 5px, transparent 5.5px);
+  background-size: 12px 22px;
+  background-repeat: repeat-y;
+  background-position: left center;
+}
+
+.ticket-perf-edges {
+  position: relative;
+}
+.ticket-perf-edges::before,
+.ticket-perf-edges::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  width: 10px;
+  pointer-events: none;
+  z-index: 25;
+}
+.ticket-perf-edges::before {
+  left: -5px;
+  background-image: radial-gradient(circle at 50% 50%, #0e2b23 4.5px, transparent 5px);
+  background-size: 10px 24px;
+  background-repeat: repeat-y;
+}
+.ticket-perf-edges::after {
+  right: -5px;
+  background-image: radial-gradient(circle at 50% 50%, #0e2b23 4.5px, transparent 5px);
+  background-size: 10px 24px;
+  background-repeat: repeat-y;
+}
+
+/* Keyframe animations (compositor-only) */
+@keyframes ticketEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes matchPop {
+  0% {
+    transform: scale(0.88);
+  }
+  45% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes stampIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.7) rotate(-18deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+@keyframes winShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  15%, 45%, 75% {
+    transform: translate3d(-4px, 0, 0) rotate(-0.5deg);
+  }
+  30%, 60%, 90% {
+    transform: translate3d(4px, 0, 0) rotate(0.5deg);
+  }
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-ticket-enter {
+  animation: ticketEnter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-match-pop {
+  animation: matchPop 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-stamp-in {
+  animation: stampIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-win-shake {
+  animation: winShake 460ms ease-in-out both;
+}
+
+.animate-float-up {
+  animation: floatUpFade 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.foil-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.foil-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+.foil-shimmer:hover::after {
+  animation: shimmerSweep 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 184, 92, 0.24);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 184, 92, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticket-enter,
+  .animate-match-pop,
+  .animate-stamp-in,
+  .animate-win-shake,
+  .animate-float-up,
+  .foil-shimmer:hover::after {
+    animation: none !important;
+  }
+}

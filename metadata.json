@@ -1,0 +1,6 @@
+{
+  "name": "好运刮刮乐",
+  "description": "拟真刮刮乐模拟器，内置幸运数字、财神三同、福运翻倍与双龙争霸四种特色卡片，支持手指滑动刮开涂层、真实音效与中奖烟花特效。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
